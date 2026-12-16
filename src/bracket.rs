@@ -11,6 +11,20 @@ pub struct Bracket {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BracketSchedule(pub Vec<Bracket>);
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum TableStatus {
+    Final,
+    Estimate,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TaxTable {
+    pub status: TableStatus,
+    pub source: String,
+    pub schedule: BracketSchedule,
+}
+
 impl BracketSchedule {
     pub fn get_amount_owed(&self, income: f64) -> f64 {
         let remaining = income;

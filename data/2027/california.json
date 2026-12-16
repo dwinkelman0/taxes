@@ -1,0 +1,56 @@
+{
+    "status": "estimate",
+    "source": "Planning estimate: official 2026 FTB figures scaled by assumed 3.2% CA inflation; FTB publishes official 2027 figures ~fall 2027",
+    "schedule": [
+        {
+            "lower_bound": 0,
+            "upper_bound": 11823,
+            "rate": 0.01
+        },
+        {
+            "lower_bound": 11823,
+            "upper_bound": 28026,
+            "rate": 0.02
+        },
+        {
+            "lower_bound": 28026,
+            "upper_bound": 44233,
+            "rate": 0.04
+        },
+        {
+            "lower_bound": 44233,
+            "upper_bound": 61402,
+            "rate": 0.06
+        },
+        {
+            "lower_bound": 61402,
+            "upper_bound": 77603,
+            "rate": 0.08
+        },
+        {
+            "lower_bound": 77603,
+            "upper_bound": 396400,
+            "rate": 0.093
+        },
+        {
+            "lower_bound": 396400,
+            "upper_bound": 475677,
+            "rate": 0.103
+        },
+        {
+            "lower_bound": 475677,
+            "upper_bound": 792796,
+            "rate": 0.113
+        },
+        {
+            "lower_bound": 792796,
+            "upper_bound": 1000000,
+            "rate": 0.123
+        },
+        {
+            "lower_bound": 1000000,
+            "upper_bound": 4294967295,
+            "rate": 0.133
+        }
+    ]
+}

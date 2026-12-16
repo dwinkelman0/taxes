@@ -2,21 +2,32 @@ mod bracket;
 mod inputs;
 mod limits;
 
-use bracket::BracketSchedule;
+use bracket::{BracketSchedule, TableStatus, TaxTable};
 use clap::Parser;
 use inputs::{FilingStatus, Inputs};
 use limits::Limits;
 use std::fs;
 
+fn newest_available_year() -> u32 {
+    fs::read_dir("data")
+        .expect("Failed to read data directory")
+        .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
+        .filter_map(|name| name.parse::<u32>().ok())
+        .max()
+        .expect("No year tables found in data/")
+}
 fn load_json<T: serde::de::DeserializeOwned>(path: &str) -> T {
-    let data = fs::read_to_string(path).expect("Failed to read file");
+    let data = fs::read_to_string(path).unwrap_or_else(|e| panic!("Failed to read {path}: {e}"));
     serde_json::from_str(&data).expect("Failed to parse JSON")
 }
 
 #[derive(Parser, Debug)]
 #[command(name = "taxes")]
-#[command(about = "Calculate 2026 federal and California tax burden")]
+#[command(about = "Calculate federal and California tax burden")]
 struct CliArgs {
+    #[arg(long, help = "Tax year tables to use (defaults to newest available)")]
+    year: Option<u32>,
+
     #[arg(long, default_value_t = 150_000)]
     income: u32,
 
@@ -33,9 +44,12 @@ struct CliArgs {
 fn main() {
     let args = CliArgs::parse();
 
-    let federal_schedule = load_json::<BracketSchedule>("data/federal_2026.json");
-    let ca_schedule = load_json::<BracketSchedule>("data/california_2026.json");
-    let limits = load_json::<Limits>("data/limits_2026.json");
+    let year = args.year.unwrap_or_else(newest_available_year);
+
+    let federal_schedule =
+        load_json::<BracketSchedule>(&format!("data/{}/federal.json", year));
+    let ca_table = load_json::<TaxTable>(&format!("data/{}/california.json", year));
+    let limits = load_json::<Limits>(&format!("data/{}/limits.json", year));
 
     let inputs = Inputs {
         income: args.income,
@@ -53,7 +67,7 @@ fn main() {
         .get(&format!("{:?}", inputs.filing_status))
         .expect("Invalid filing status for CA standard deduction") as f64;
     let ca_taxable = inputs.income as f64 - contribution_401k as f64 - ca_deduction;
-    let ca_tax = ca_schedule.get_amount_owed(ca_taxable);
+    let ca_tax = ca_table.schedule.get_amount_owed(ca_taxable);
 
     let fica_ss = limits.social_security.get_amount_owed(inputs.income as f64);
     let fica_medicare = limits.medicare.get_amount_owed(inputs.income as f64);
@@ -66,7 +80,7 @@ fn main() {
     let net_income =
         inputs.income as f64 - contribution_401k as f64 - contribution_hsa as f64 - total_tax;
 
-    println!("--- Tax Calculation ---");
+    println!("--- Tax Calculation ({}) ---", year);
     println!("Gross income: ${:.2}", inputs.income as f64);
     println!("401k contribution: ${:.2}", contribution_401k as f64);
     println!("HSA contribution: ${:.2}", contribution_hsa as f64);
@@ -80,4 +94,10 @@ fn main() {
     println!("CA tax: ${:.2}", ca_tax);
     println!("Total tax burden: ${:.2}", total_tax);
     println!("Net income: ${:.2}", net_income);
+    if ca_table.status == TableStatus::Estimate {
+        println!(
+            "Note: {} CA tables are planning estimates, not FTB-final.",
+            year
+        );
+    }
 }

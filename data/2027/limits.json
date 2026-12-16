@@ -1,22 +1,22 @@
 {
-    "max_401k": 24500,
-    "max_hsa": 4400,
-    "max_salt_deduction": 40400,
+    "max_401k": 25500,
+    "max_hsa": 4500,
+    "max_salt_deduction": 40804,
     "ca_standard_deduction": {
-        "Single": 5706,
-        "MarriedJointly": 11412,
-        "MarriedSeparately": 5706,
-        "HeadOfHousehold": 11412,
-        "SurvivingSpouse": 11412
+        "Single": 6089,
+        "MarriedJointly": 12178,
+        "MarriedSeparately": 6089,
+        "HeadOfHousehold": 12178,
+        "SurvivingSpouse": 12178
     },
     "social_security": [
         {
             "lower_bound": 0,
-            "upper_bound": 184500,
+            "upper_bound": 192300,
             "rate": 0.062
         },
         {
-            "lower_bound": 184500,
+            "lower_bound": 192300,
             "upper_bound": 4294967295,
             "rate": 0.0
         }

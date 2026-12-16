@@ -1,0 +1,37 @@
+[
+    {
+        "lower_bound": 0,
+        "upper_bound": 12800,
+        "rate": 0.10
+    },
+    {
+        "lower_bound": 12800,
+        "upper_bound": 52025,
+        "rate": 0.12
+    },
+    {
+        "lower_bound": 52025,
+        "upper_bound": 109125,
+        "rate": 0.22
+    },
+    {
+        "lower_bound": 109125,
+        "upper_bound": 208325,
+        "rate": 0.24
+    },
+    {
+        "lower_bound": 208325,
+        "upper_bound": 264550,
+        "rate": 0.32
+    },
+    {
+        "lower_bound": 264550,
+        "upper_bound": 661375,
+        "rate": 0.35
+    },
+    {
+        "lower_bound": 661375,
+        "upper_bound": 4294967295,
+        "rate": 0.37
+    }
+]

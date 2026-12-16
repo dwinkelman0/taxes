@@ -1,0 +1,56 @@
+{
+    "status": "final",
+    "source": "California FTB 2026 tax rate schedules (single), Oct 2026 Tax News; 3.4% inflation adjustment",
+    "schedule": [
+        {
+            "lower_bound": 0,
+            "upper_bound": 11456,
+            "rate": 0.01
+        },
+        {
+            "lower_bound": 11456,
+            "upper_bound": 27157,
+            "rate": 0.02
+        },
+        {
+            "lower_bound": 27157,
+            "upper_bound": 42861,
+            "rate": 0.04
+        },
+        {
+            "lower_bound": 42861,
+            "upper_bound": 59498,
+            "rate": 0.06
+        },
+        {
+            "lower_bound": 59498,
+            "upper_bound": 75197,
+            "rate": 0.08
+        },
+        {
+            "lower_bound": 75197,
+            "upper_bound": 384109,
+            "rate": 0.093
+        },
+        {
+            "lower_bound": 384109,
+            "upper_bound": 460927,
+            "rate": 0.103
+        },
+        {
+            "lower_bound": 460927,
+            "upper_bound": 768213,
+            "rate": 0.113
+        },
+        {
+            "lower_bound": 768213,
+            "upper_bound": 1000000,
+            "rate": 0.123
+        },
+        {
+            "lower_bound": 1000000,
+            "upper_bound": 4294967295,
+            "rate": 0.133
+        }
+    ]
+}
