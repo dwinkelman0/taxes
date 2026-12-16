@@ -46,8 +46,7 @@ fn main() {
 
     let year = args.year.unwrap_or_else(newest_available_year);
 
-    let federal_schedule =
-        load_json::<BracketSchedule>(&format!("data/{}/federal.json", year));
+    let federal_schedule = load_json::<BracketSchedule>(&format!("data/{}/federal.json", year));
     let ca_table = load_json::<TaxTable>(&format!("data/{}/california.json", year));
     let limits = load_json::<Limits>(&format!("data/{}/limits.json", year));
 
