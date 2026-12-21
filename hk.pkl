@@ -1,0 +1,8 @@
+/// Project checks for hk.
+///
+/// The generic gates (rustfmt on Rust sources, canonical JSON via
+/// python3 -m json.tool) come from the shared steps library in the hook-kit
+/// submodule: pkl/shared.pkl. This file amends that library and adds no
+/// project-specific steps yet; put gates that only make sense for this repo
+/// in a `steps { ... }` mapping below and they run alongside the shared ones.
+amends "./vendor/hook-kit/pkl/shared.pkl"

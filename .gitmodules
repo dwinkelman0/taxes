@@ -1,0 +1,3 @@
+[submodule "vendor/hook-kit"]
+	path = vendor/hook-kit
+	url = ../hook-kit

@@ -1,0 +1,10 @@
+# Pinned hk release for this repo, installed by vendor/hook-kit/install-hk.sh
+# (hook-kit is vendored as the git submodule at vendor/hook-kit).
+
+version = "2.18.0"
+
+[install]
+dir = "vendor/hk/bin"
+
+[hooks]
+scope = "local"
