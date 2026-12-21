@@ -1,27 +1,10 @@
-# Pinned hk release installed by scripts/install-hk.sh.
-#
-# This manifest is tracked; the binary it installs under vendor/hk/bin/ is a
-# gitignored install artifact. To upgrade hk, change `version` and the asset
-# digests (from the GitHub release page or API), then run
-# scripts/install-hk.sh --force.
+# Pinned hk release for this repo, installed by vendor/hook-kit/install-hk.sh
+# (hook-kit is vendored as the git submodule at vendor/hook-kit).
 
 version = "2.18.0"
-repo = "jdx/hk"
 
 [install]
 dir = "vendor/hk/bin"
 
 [hooks]
 scope = "local"
-
-[assets.darwin-aarch64]
-file = "hk-aarch64-apple-darwin.tar.gz"
-sha256 = "89beae745e524c261604c859eee0e90cff079dd5642dd89d71422eea5c5daa01"
-
-[assets.linux-x86_64-musl]
-file = "hk-x86_64-unknown-linux-musl.tar.gz"
-sha256 = "b541ae9b27bd5dfe7441c11d193e6ed284433faa468b27c1531206b18b0c0dad"
-
-[assets.linux-aarch64-musl]
-file = "hk-aarch64-unknown-linux-musl.tar.gz"
-sha256 = "2ab68ee327afab245e27dc841b3255b1994f33c0f30a613c90feb922207f8143"
